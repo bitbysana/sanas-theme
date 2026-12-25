@@ -1,0 +1,91 @@
+.focus {
+  display: grid;
+  min-height: 100dvh;
+  background: var(--surface);
+}
+
+.focus-main {
+  display: flex;
+  flex-direction: column;
+  padding: 24px clamp(20px, 5vw, 56px);
+}
+
+.focus-main > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.focus-main .brand {
+  padding: 0;
+}
+
+.focus-form {
+  display: grid;
+  gap: 20px;
+  width: min(420px, 100%);
+  margin: auto;
+  padding-block: 40px;
+}
+
+.focus-form.roomy {
+  width: min(560px, 100%);
+}
+
+.focus-art {
+  display: none;
+}
+
+.or {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-faint);
+  font-size: 0.8125rem;
+}
+
+.or::before,
+.or::after {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  content: "";
+}
+
+.steps {
+  display: flex;
+  gap: 8px;
+}
+
+.steps li {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--line);
+  transition: background var(--slow);
+}
+
+.steps li.done {
+  background: var(--accent);
+}
+
+@media (min-width: 960px) {
+  .focus {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  }
+
+  .focus-art {
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 100dvh;
+    padding: 16px 16px 16px 0;
+  }
+
+  .focus-art img {
+    width: 100%;
+    height: 100%;
+    border-radius: 28px;
+    object-fit: cover;
+  }
+}
