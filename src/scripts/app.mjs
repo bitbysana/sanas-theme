@@ -1,0 +1,10 @@
+import "./menus.mjs";
+import "./shell.mjs";
+import "./tables.mjs";
+import "./charts.mjs";
+import "./finder.mjs";
+import "./forms.mjs";
+import "./shop.mjs";
+import "./messages.mjs";
+import "./calendar.mjs";
+import "./board.mjs";
