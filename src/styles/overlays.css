@@ -1,0 +1,239 @@
+.menu {
+  position: relative;
+  display: inline-block;
+}
+
+.menu-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 35;
+  min-width: 210px;
+  padding: 6px;
+  border-radius: var(--r-m);
+  background: var(--raised);
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--shadow-2);
+  transform-origin: top right;
+  animation: grow var(--fast) var(--ease);
+}
+
+.menu-list.fixed {
+  position: fixed;
+  right: auto;
+}
+
+.menu-list :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: var(--r-s);
+  color: var(--text);
+  font-weight: 500;
+  text-align: left;
+}
+
+.menu-list :is(a, button):is(:hover, :focus-visible) {
+  background: var(--accent-soft);
+}
+
+.menu-list .risky {
+  color: var(--bad);
+}
+
+.menu-list hr {
+  margin: 6px;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.menu-list .icon {
+  color: var(--text-faint);
+}
+
+.menu-list .risky .icon {
+  color: inherit;
+}
+
+.menu-list.news {
+  width: min(360px, calc(100vw - 32px));
+  padding: 8px;
+}
+
+.news header {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 10px;
+}
+
+.news a {
+  align-items: start;
+  padding-block: 10px;
+}
+
+.news a p {
+  line-height: 1.4;
+}
+
+dialog {
+  width: min(100% - 32px, var(--dialog, 480px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-l);
+  background: var(--raised);
+  box-shadow: var(--shadow-3);
+  color: var(--text-soft);
+}
+
+dialog::backdrop {
+  background: var(--scrim);
+  backdrop-filter: blur(3px);
+}
+
+dialog[open] {
+  animation: rise var(--slow) var(--ease);
+}
+
+dialog[open]::backdrop {
+  animation: fade var(--slow);
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 16px 0 24px;
+}
+
+.dialog-body {
+  display: grid;
+  gap: 16px;
+  padding: 14px 24px 24px;
+}
+
+.dialog-foot {
+  display: flex;
+  justify-content: end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.finder-dialog {
+  --dialog: 580px;
+
+  margin-top: 12vh;
+}
+
+.finder-dialog .with-icon {
+  border-bottom: 1px solid var(--line);
+}
+
+.finder-dialog .input {
+  min-height: 60px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 1.0625rem;
+}
+
+.finder-list {
+  overflow-y: auto;
+  max-height: 380px;
+  padding: 8px;
+}
+
+.finder-list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--r-m);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.finder-list a small {
+  margin-left: auto;
+  color: var(--text-faint);
+}
+
+.finder-list a:is(:hover, [aria-selected="true"]) {
+  background: var(--accent-soft);
+}
+
+.finder-list > p {
+  padding: 28px;
+  text-align: center;
+}
+
+.toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  display: grid;
+  gap: 10px;
+  width: min(360px, calc(100vw - 40px));
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-m);
+  background: var(--raised);
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--shadow-3);
+  color: var(--text);
+  font-weight: 500;
+  animation: rise var(--slow) var(--ease);
+}
+
+.toast .icon {
+  color: var(--good);
+}
+
+.toast.leaving {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all var(--slow) var(--ease);
+}
+
+.tip {
+  position: relative;
+}
+
+.tip::after {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 40;
+  padding: 5px 10px;
+  border-radius: var(--r-s);
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity var(--fast),
+    transform var(--fast) var(--ease);
+  white-space: nowrap;
+  content: attr(data-tip);
+}
+
+.tip:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
